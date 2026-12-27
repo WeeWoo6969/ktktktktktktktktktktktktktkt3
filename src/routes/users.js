@@ -1,11 +1,17 @@
 const express = require("express");
 const Joi = require("joi");
-const { PrismaClient } = require("@prisma/client");
+const { PrismaClient } = require('@prisma/client');
+const { PrismaBetterSqlite3 } = require('@prisma/adapter-better-sqlite3');
 const validate = require("../middleware/validate");
 const config = require("../config");
 
 const router = express.Router();
-const prisma = new PrismaClient();
+const adapter = new PrismaBetterSqlite3({ url: 'file:./dev.db' });
+const prisma = new PrismaClient({ adapter });
+
+
+
+
 
 const idParam = Joi.object({
   id: Joi.number().integer().positive().required(),
